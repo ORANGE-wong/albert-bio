@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meta增长通 · Albert</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: #0a0a0f;
+    color: #e8e8f0;
+    line-height: 1.7;
+  }
+
+  .container {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 60px 24px 100px;
+  }
+
+  .header {
+    text-align: center;
+    margin-bottom: 64px;
+  }
+
+  .avatar {
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #1877f2, #0a5fb8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    font-weight: 700;
+    color: #fff;
+    margin: 0 auto 20px;
+    letter-spacing: -1px;
+  }
+
+  .header h1 {
+    font-size: 26px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 6px;
+  }
+
+  .header .tagline {
+    font-size: 15px;
+    color: #8b8ba8;
+    margin-bottom: 20px;
+  }
+
+  .badge-row {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .badge {
+    background: rgba(24, 119, 242, 0.15);
+    border: 1px solid rgba(24, 119, 242, 0.35);
+    color: #5a9cf8;
+    font-size: 12px;
+    padding: 4px 12px;
+    border-radius: 20px;
+  }
+
+  .section {
+    margin-bottom: 48px;
+  }
+
+  .section-title {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #1877f2;
+    margin-bottom: 16px;
+    font-weight: 600;
+  }
+
+  .card {
+    background: #12121a;
+    border: 1px solid #1e1e2e;
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 16px;
+  }
+
+  .card h3 {
+    font-size: 16px;
+    color: #fff;
+    margin-bottom: 10px;
+  }
+
+  .card p {
+    font-size: 14px;
+    color: #9898b0;
+  }
+
+  .card .highlight {
+    color: #5a9cf8;
+    font-weight: 600;
+  }
+
+  .stat-row {
+    display: flex;
+    gap: 0;
+  }
+
+  .stat-item {
+    flex: 1;
+    text-align: center;
+    padding: 16px 8px;
+    border-right: 1px solid #1e1e2e;
+  }
+
+  .stat-item:last-child { border-right: none; }
+
+  .stat-num {
+    font-size: 22px;
+    font-weight: 700;
+    color: #fff;
+    display: block;
+  }
+
+  .stat-label {
+    font-size: 11px;
+    color: #6e6e8a;
+    display: block;
+    margin-top: 4px;
+  }
+
+  .service-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .service-item {
+    background: #12121a;
+    border: 1px solid #1e1e2e;
+    border-radius: 12px;
+    padding: 16px 20px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .service-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background: rgba(24, 119, 242, 0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+
+  .service-text h4 {
+    font-size: 14px;
+    color: #fff;
+    margin-bottom: 4px;
+  }
+
+  .service-text p {
+    font-size: 13px;
+    color: #7878a0;
+  }
+
+  .service-price {
+    font-size: 12px;
+    color: #5a9cf8;
+    margin-top: 4px;
+    font-weight: 600;
+  }
+
+  .topic-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .topic-tag {
+    background: #12121a;
+    border: 1px solid #1e1e2e;
+    color: #9898b0;
+    font-size: 13px;
+    padding: 6px 14px;
+    border-radius: 8px;
+  }
+
+  .cta-section {
+    text-align: center;
+    margin-bottom: 48px;
+  }
+
+  .cta-btn {
+    display: inline-block;
+    background: #1877f2;
+    color: #fff;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 14px 36px;
+    border-radius: 50px;
+    transition: background 0.2s;
+  }
+
+  .cta-btn:hover {
+    background: #155db5;
+  }
+
+  .cta-sub {
+    font-size: 12px;
+    color: #5a5a78;
+    margin-top: 12px;
+  }
+
+  .footer {
+    text-align: center;
+    font-size: 12px;
+    color: #3e3e58;
+    border-top: 1px solid #1a1a28;
+    padding-top: 32px;
+  }
+
+  .footer p { margin-bottom: 6px; }
+
+  .divider {
+    width: 40px;
+    height: 2px;
+    background: #1877f2;
+    margin: 0 auto 40px;
+    border-radius: 2px;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <div class="header">
+    <div class="avatar">A</div>
+    <h1>Albert</h1>
+    <p class="tagline">Meta增长通 · Facebook广告策略顾问</p>
+    <div class="badge-row">
+      <span class="badge">5年+ 投流经验</span>
+      <span class="badge">2000万美金+操盘</span>
+      <span class="badge">AI投流实战</span>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="section">
+    <div class="section-title">关于我</div>
+    <div class="card">
+      <p>
+        专注<span class="highlight"> Facebook / Meta 广告</span>在 AI 时代的转型与实战拆解。
+        从手动出价 → CBO → Advantage+，经历了完整三波变革。
+        相信一件事：<span class="highlight">AI接走执行，把判断留给人</span>。
+      </p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">数据</div>
+    <div class="card">
+      <div class="stat-row">
+        <div class="stat-item">
+          <span class="stat-num">5年+</span>
+          <span class="stat-label">信息流广告经验</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">2000万+</span>
+          <span class="stat-label">美金投放预算</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">FB+TK</span>
+          <span class="stat-label">双平台实战</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">服务</div>
+    <div class="service-list">
+
+      <div class="service-item">
+        <div class="service-icon">🔍</div>
+        <div class="service-text">
+          <h4>账户付费诊断</h4>
+          <p>系统排查目标设置 · 事件埋点 · 素材匹配 · 受众结构四层</p>
+          <div class="service-price">轻诊断 ¥699 ｜ 深诊断 ¥1999</div>
+        </div>
+      </div>
+
+      <div class="service-item">
+        <div class="service-icon">🚀</div>
+        <div class="service-text">
+          <h4>陪跑 / 代投</h4>
+          <p>适合已有消耗但成本高、线索差的账户，完整跟进优化方向</p>
+          <div class="service-price">私信详聊</div>
+        </div>
+      </div>
+
+      <div class="service-item">
+        <div class="service-icon">📋</div>
+        <div class="service-text">
+          <h4>素材战略</h4>
+          <p>素材方向拆解 · 购买动机地图 · 素材矩阵搭建</p>
+          <div class="service-price">私信详聊</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">内容方向</div>
+    <div class="topic-grid">
+      <span class="topic-tag">Meta 算法拆解</span>
+      <span class="topic-tag">Advantage+ 实操</span>
+      <span class="topic-tag">AI 投流工具</span>
+      <span class="topic-tag">素材方法论</span>
+      <span class="topic-tag">账户诊断</span>
+      <span class="topic-tag">出海投放策略</span>
+      <span class="topic-tag">投手职业规划</span>
+    </div>
+  </div>
+
+  <div class="cta-section">
+    <a href="#" class="cta-btn" onclick="alert('评论区留言或私信~'); return false;">私信 / 评论区找我</a>
+    <p class="cta-sub">评论"诊断"了解产品 · 评论"清单"领资料包</p>
+  </div>
+
+  <div class="footer">
+    <p>「Meta增长通」专注 Facebook 广告在 AI 时代的转型与实战拆解</p>
+    <p>内容每周更新，不贩卖焦虑，只给判断</p>
+  </div>
+
+</div>
+
+</body>
+</html>
